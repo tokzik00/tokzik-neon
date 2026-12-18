@@ -15,8 +15,6 @@ public class NeonChatInputTest {
      switch (method.getName()) {
       case "getText": return text;
       case "setText": text = (String) args[0]; writes++; return proxy;
-      case "getTextShadowed": return shadow;
-      case "setTextShadowed": shadow = (boolean) args[0]; return proxy;
       default: throw new UnsupportedOperationException(method.getName());
      }
     });
@@ -45,7 +43,7 @@ public class NeonChatInputTest {
   String original = input.text;
   NeonChatInput colors = new NeonChatInput();
   colors.update(input.widget);
-  assertTrue(input.shadow);
+  assertFalse(input.shadow);
   String rendered = input.text;
   colors.update(input.widget);
   assertEquals(rendered, input.text);

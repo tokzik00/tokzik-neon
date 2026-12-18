@@ -13,7 +13,6 @@ final class NeonChatInput {
  private Widget widget;
  private String original;
  private String applied;
- private boolean originalShadow;
 
  // Called on the client thread after the game's scripts (and other chat plugins).
  void update(Widget input) {
@@ -30,7 +29,6 @@ final class NeonChatInput {
    return;
   }
   if (widget == input && text.equals(applied)) {
-   if (!input.getTextShadowed()) input.setTextShadowed(true);
    return;
   }
 
@@ -39,12 +37,10 @@ final class NeonChatInput {
   text = originalPrefix(text);
   if (widget == null) {
    widget = input;
-   originalShadow = input.getTextShadowed();
   }
   original = text;
   applied = recolor(text);
   if (!applied.equals(input.getText())) input.setText(applied);
-  if (!input.getTextShadowed()) input.setTextShadowed(true);
  }
 
  void restore(Widget current) {
@@ -52,7 +48,6 @@ final class NeonChatInput {
    String now = current.getText();
    String restored = applied.equals(now) ? original : originalPrefix(now);
    if (now != null && !now.equals(restored)) current.setText(restored);
-   if (!originalShadow && current.getTextShadowed()) current.setTextShadowed(false);
   }
   clear();
  }
