@@ -24,7 +24,7 @@ dependencies {
 }
 
 group = 'com.tokzik.neon'
-version = '1.0.0'
+version = '1.0.1'
 processResources { from('runelite-plugin.properties') }
 
 

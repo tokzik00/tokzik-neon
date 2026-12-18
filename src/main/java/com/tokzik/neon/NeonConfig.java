@@ -37,4 +37,6 @@ public interface NeonConfig extends Config {
  default boolean neonChat() { return true; }
  @ConfigItem(keyName="neonParticles", name="Poison motes", description="Small green sparks confined to the corners", section=NEON, position=30)
  default boolean neonParticles() { return true; }
+ @ConfigItem(keyName="neonChatInput", name="High contrast chat input", description="Neon green username and white typing text in the opaque chatbox", section=NEON, position=31)
+ default boolean neonChatInput() { return true; }
 }
